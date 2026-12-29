@@ -3,7 +3,7 @@
  "short_name": "Sules",
  "lang": "es",
  "start_url": "./",
- "scope": "./",
+ "scope": "/",
  "id": "./",
  "display": "standalone",
  "background_color": "#231c55",
