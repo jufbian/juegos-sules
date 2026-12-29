@@ -1,6 +1,6 @@
-const LISTA = ["./", "impostor/", "traicion/", "app.webmanifest", "icono-180.png", "icono-192.png", "icono-48.png", "icono-512.png", "impostor/app.webmanifest", "impostor/icono-180.png", "impostor/icono-192.png", "impostor/icono-48.png", "impostor/icono-512.png", "impostor/index.html", "impostor/juego.bin", "index.html", "juego.bin", "letras.css", "traicion/app.webmanifest", "traicion/icono-180.png", "traicion/icono-192.png", "traicion/icono-48.png", "traicion/icono-512.png", "traicion/index.html", "traicion/juego.bin"];
+const LISTA = ["./", "app.webmanifest", "icono-180.png", "icono-192.png", "icono-48.png", "icono-512.png", "index.html", "juego.bin", "letras.css"];
 // Guarda el juego en el móvil para poder abrirlo sin conexión. Con conexión, siempre usa la última versión.
-const C = 'juegos-6a779c68';
+const C = 'juegos-4681d2ed';
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(LISTA)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('juegos-') && n !== C).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => e.request.method === 'GET' && new URL(e.request.url).origin === location.origin && e.respondWith(fetch(e.request).then(r => { if (r.ok) { const k = r.clone(); e.waitUntil(caches.open(C).then(c => c.put(e.request, k))); } return r; }).catch(() => caches.match(e.request, { ignoreSearch: true }))));
